@@ -7,10 +7,10 @@ export default function Home() {
   return (
     <>
       <ThemeToggle />
-      <main className="mx-auto flex w-full max-w-md flex-col px-6 pb-12 pt-16">
+      <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-7 pb-14 pt-20 sm:px-8 sm:pt-24">
         <ProfileHeader name={profile.name} bio={profile.bio} avatar={profile.avatar} />
         <LinkList links={profile.links} />
-        <footer className="mt-12 text-center text-xs text-stone-400 dark:text-stone-500">
+        <footer className="mt-auto pt-16 text-center text-xs tracking-wide text-stone-400 dark:text-stone-500">
           🌳 링크나무
         </footer>
       </main>

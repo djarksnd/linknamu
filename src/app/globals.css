@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+@layer base {
+  body {
+    @apply font-sans antialiased;
+    word-break: keep-all;
+  }
+
+  /* 화면에 고정된 배경: 크림색 → 연한 살구색 그라데이션 + 은은한 빛 번짐.
+     글래스 카드가 비쳐 보일 수 있도록 부드러운 색 덩어리를 깔아 둠. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 15% 10%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(55% 40% at 90% 35%, rgba(255, 196, 160, 0.55), transparent 70%),
+      radial-gradient(60% 45% at 20% 95%, rgba(255, 214, 186, 0.6), transparent 70%),
+      linear-gradient(160deg, #fdf8f0 0%, #fcefe3 45%, #f9dcc8 100%);
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(60% 45% at 15% 10%, rgba(255, 190, 150, 0.08), transparent 70%),
+      radial-gradient(55% 40% at 90% 35%, rgba(217, 115, 78, 0.14), transparent 70%),
+      radial-gradient(60% 45% at 20% 95%, rgba(240, 165, 130, 0.08), transparent 70%),
+      linear-gradient(160deg, #1c1714 0%, #201915 50%, #2a1e18 100%);
+  }
 }

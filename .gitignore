@@ -4,7 +4,7 @@ out/
 *.tsbuildinfo
 
 # 환경 변수 (절대 커밋하지 않음)
-.env*.local
-.env
+.env*
+!.env.local.example
 
 .vercel

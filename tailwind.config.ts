@@ -6,10 +6,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // 따뜻한 살구/테라코타 계열 포인트 색 (포커스 링 등)
         brand: {
-          DEFAULT: "#2f8f4e",
-          light: "#5cc27f",
+          DEFAULT: "#d9734e",
+          light: "#f0a582",
         },
+      },
+      fontFamily: {
+        sans: [
+          "Pretendard Variable",
+          "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Apple SD Gothic Neo",
+          "Malgun Gothic",
+          "Segoe UI",
+          "sans-serif",
+        ],
       },
     },
   },
