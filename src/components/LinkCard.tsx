@@ -2,8 +2,8 @@ import type { LinkItem } from "@/data/profile";
 
 type Props = {
   link: LinkItem;
-  /** undefined면 클릭 수를 아직 못 불러온 상태 → 표시하지 않음 */
-  count?: number;
+  /** 클릭 수 (데이터를 받기 전에는 0) */
+  count: number;
   onClick: (id: string) => void;
 };
 
@@ -22,14 +22,12 @@ export default function LinkCard({ link, count, onClick }: Props) {
         </span>
       )}
       <span className="truncate">{link.title}</span>
-      {count !== undefined && (
-        <span
-          className="absolute right-4 rounded-full bg-white/70 px-2 py-0.5 text-xs font-medium tabular-nums text-stone-500 dark:bg-white/10 dark:text-stone-400"
-          aria-label={`클릭 ${count}회`}
-        >
-          {count}
-        </span>
-      )}
+      <span
+        className="absolute right-4 rounded-full bg-white/70 px-2 py-0.5 text-xs font-medium tabular-nums text-stone-500 dark:bg-white/10 dark:text-stone-400"
+        aria-label={`클릭 ${count}회`}
+      >
+        {count.toLocaleString("ko-KR")}회
+      </span>
     </a>
   );
 }

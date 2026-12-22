@@ -9,14 +9,22 @@ type Props = {
 };
 
 export default function LinkList({ links }: Props) {
-  // null = 아직 불러오지 못함(또는 DB 오류) → 카드에 숫자를 표시하지 않음
-  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  // 데이터를 받기 전(또는 DB 오류 시)에는 비어 있음 → 카드에는 0회로 표시
+  const [counts, setCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
+    // 페이지가 열릴 때 모든 링크의 클릭 수를 한 번에 가져옴
     fetch("/api/clicks")
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => setCounts(data))
-      .catch(() => setCounts(null));
+      .then((data: unknown) => {
+        if (!data || typeof data !== "object") return;
+        const next: Record<string, number> = {};
+        for (const [id, value] of Object.entries(data)) {
+          if (typeof value === "number") next[id] = value;
+        }
+        setCounts(next);
+      })
+      .catch(() => {});
   }, []);
 
   function handleClick(id: string) {
@@ -35,7 +43,7 @@ export default function LinkList({ links }: Props) {
     }
 
     // 화면의 숫자는 바로 올려서 보여줌
-    setCounts((prev) => (prev ? { ...prev, [id]: (prev[id] ?? 0) + 1 } : prev));
+    setCounts((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
   }
 
   return (
@@ -44,7 +52,7 @@ export default function LinkList({ links }: Props) {
         <li key={link.id}>
           <LinkCard
             link={link}
-            count={counts ? counts[link.id] ?? 0 : undefined}
+            count={counts[link.id] ?? 0}
             onClick={handleClick}
           />
         </li>
